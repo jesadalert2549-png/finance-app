@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>วางแผนการเงิน</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- หัวข้อ -->
+  <div class="header">
+    <h1>💰 วางแผนการเงิน</h1>
+    <p id="month-label"></p>
+  </div>
+
+  <div class="container">
+
+    <!-- การ์ดกรอกรายได้ -->
+    <div class="card">
+      <label>รายได้ทั้งเดือน (บาท)</label>
+      <div class="income-row">
+        <input type="number" id="income" placeholder="0" />
+        <button onclick="saveIncome()">บันทึก</button>
+      </div>
+    </div>
+
+    <!-- สรุปตัวเลข -->
+    <div class="summary-grid">
+      <div class="metric">
+        <div class="metric-label">รายจ่ายรวม</div>
+        <div class="metric-value danger" id="total-exp">฿0</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">คงเหลือ</div>
+        <div class="metric-value success" id="remaining">฿0</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">ใช้ไปแล้ว</div>
+        <div class="metric-value" id="pct-used">0%</div>
+      </div>
+    </div>
+
+    <!-- หมวดค่าใช้จ่าย -->
+    <div class="card">
+      <h2>หมวดค่าใช้จ่าย</h2>
+      <div id="category-list"></div>
+      <div class="add-row">
+        <input type="text"   id="new-name"   placeholder="ชื่อหมวด เช่น ค่ากิน" />
+        <input type="number" id="new-amount" placeholder="จำนวนเงิน" />
+        <button onclick="addCategory()">+ เพิ่ม</button>
+      </div>
+    </div>
+
+    <!-- กราฟ -->
+    <div class="card">
+      <h2>สัดส่วนค่าใช้จ่าย</h2>
+      <canvas id="chart"></canvas>
+    </div>
+
+  </div>
+
+  <!-- โหลด Chart.js สำหรับกราฟ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
